@@ -1,0 +1,1 @@
+export const USE_FIXTURES = false; // Set to false to disable fixtures and use real API 

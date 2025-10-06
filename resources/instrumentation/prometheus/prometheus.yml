@@ -1,0 +1,16 @@
+global:
+  # Scrape interval for all targets, can be overridden by 
+  # individual targets under the scrape_configs section
+  scrape_interval: 15s
+scrape_configs:
+  # The job name is added as a label `job=<job_name>` 
+  # to any timeseries scraped from this config.
+  - job_name: 'fastapi-project-template'
+    static_configs:
+      # Target applications in the format of [ip_address:port_number]
+      # Pay attention to the usage of 'localhost' as ip_address when
+      # Prometheus is running as a Docker container
+      - targets: ['target_ip_address:8282']
+    authorization:
+      type: Bearer
+      credentials: 'access_token'

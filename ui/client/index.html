@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>DOT</title>
+    <meta name="description" content="Centralized platform for data lifecycle management, taxonomy management, preprocessing, annotation, and packaging for AI model training" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/src/assets/favicon.ico" />
+    <style>
+      .sidebar-item.active {
+        border-left: 4px solid #3f51b5;
+        background-color: rgba(63, 81, 181, 0.08);
+      }
+      .tooltip {
+        position: relative;
+      }
+      .tooltip .tooltip-text {
+        visibility: hidden;
+        background-color: #212121;
+        color: #fff;
+        text-align: center;
+        border-radius: 4px;
+        padding: 5px 8px;
+        position: absolute;
+        z-index: 1;
+        bottom: 125%;
+        left: 50%;
+        transform: translateX(-50%);
+        opacity: 0;
+        transition: opacity 0.3s;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .tooltip:hover .tooltip-text {
+        visibility: visible;
+        opacity: 0.9;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

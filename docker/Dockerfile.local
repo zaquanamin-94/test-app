@@ -1,0 +1,47 @@
+ARG PYTHON_VERSION="3.13-slim"
+
+FROM python:${PYTHON_VERSION}
+
+# Install vim for text editing and tzdata for timezone support
+RUN apt-get update && apt-get install -y vim tzdata default-mysql-client && rm -rf /var/lib/apt/lists/*
+
+# Set working directory within the container
+WORKDIR /app
+
+# Create a virtual environment in /venv (outside /app so it won't be overwritten)
+RUN python -m venv /venv
+
+# Ensure that the virtual environment's bin directory is in the PATH
+ENV PATH="/venv/bin:$PATH"
+
+# Set timezone to Kuala Lumpur
+ENV TZ=Asia/Kuala_Lumpur
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+
+# Copy requirements file and install dependencies (including uvicorn)
+COPY requirements.txt .
+
+# Set pip defaults (or use inline flags—either way works)
+ENV PIP_DEFAULT_TIMEOUT=60 \
+    PIP_RETRIES=5
+
+RUN pip install --upgrade pip \
+ && pip install --no-cache-dir -r requirements.txt
+
+# Copy application source code and environment file
+COPY src src
+
+# Copy cli tools
+COPY cli cli
+
+# Copy migrations
+COPY alembic.ini alembic.ini
+COPY alembic alembic
+
+COPY newrelic.ini newrelic.ini
+
+# Expose the port that the app will run on
+EXPOSE 8080
+
+# Start the app using the Python interpreter
+CMD ["newrelic-admin", "run-program", "python", "-m", "uvicorn", "src.main:create_app", "--host", "0.0.0.0", "--port", "8080"]

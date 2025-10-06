@@ -1,0 +1,37 @@
+#!/bin/bash
+# A script to run docker exec inside a container, with an optional container override flag.
+
+# Function to get the container ID for the app service
+get_container_id() {
+    # Get the container ID for the app service
+    container_id=$(docker compose ps -q app)
+    if [ -z "$container_id" ]; then
+        echo "Error: No running container found for the 'app' service" >&2
+        exit 1
+    fi
+    echo "$container_id"
+}
+
+# Set the container ID from the environment variable, command line argument, or auto-detect
+CONTAINER=""
+
+# Parse command-line options.
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -c|--c|--container)
+            CONTAINER="$2"
+            shift 2  # Remove the flag and its value from the argument list.
+            ;;
+        *)
+            break
+            ;;
+    esac
+done
+
+# If no container is specified, auto-detect it
+if [ -z "$CONTAINER" ]; then
+    CONTAINER=$(get_container_id)
+fi
+
+# Execute the remaining command inside the specified container.
+docker exec -it "$CONTAINER" "$@"

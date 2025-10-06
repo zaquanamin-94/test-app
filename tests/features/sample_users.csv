@@ -1,0 +1,6 @@
+name,username,email,password,roles
+John Doe,johndoe,john@example.com,password123,"Annotator,Validator"
+Jane Smith,janesmith,jane@example.com,password456,"Annotator"
+Bob Wilson,bobwilson,bob@example.com,password789,"Admin"
+Alice Brown,alicebrown,alice@example.com,password101,"Validator"
+Charlie Davis,charliedavis,charlie@example.com,password202,"Annotator" 

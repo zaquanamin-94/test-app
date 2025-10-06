@@ -1,0 +1,4 @@
+id,text,label
+1,"Sample text for testing","positive"
+2,"Another test sample","negative"
+3,"Third test entry","neutral"
